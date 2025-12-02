@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <h1>Celsius to Fahrenheit</h1>
+
+    Enter temperature in Celsius: <input type="number" id="celsius"> <br> <br>
+
+    <button onclick="convert()">Convert</button> <br> <br>
+
+    <p id="result"></p>
+</head>
+
+<body>
+    <script>
+
+        function convert() {
+            
+            let c = parseFloat(document.getElementById("celsius").value);
+            let f = (c * 9 / 5) + 32;
+            let result = document.getElementById("result");
+
+            result.innerHTML = `${c}°C = ${f}°F`;
+        }
+
+        // var c = parseFloat(prompt("Enter temperature in Celsius:"));
+        // var f = (c * 9 / 5) + 32;
+
+        // document.write("<br>", c + "°C = " + f + "°F");
+
+    </script>
+</body>
+
+</html>

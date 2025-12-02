@@ -1,0 +1,35 @@
+<!-- 10. Write JavaScript that handles following mouse event. (B)
+• If mouse left button pressed on browser, it displayed message “Left Clicked”.
+• If mouse right button pressed on browser, it displayed message “Right Clicked”. -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Mouse Events</h1>
+    <P id="msg"></P>
+    <script>
+        document.addEventListener("contextmenu", function(event) {
+            event.preventDefault();
+        });
+
+        document.addEventListener("mousedown", function(event) {
+            let message = "";
+
+            if (event.button === 0) {
+                message = "Left Clicked";
+            } 
+            else if (event.button === 2) {
+                message = "Right Clicked";
+            }
+
+            document.getElementById("msg").innerHTML = message;
+        });
+    </script>
+</body>
+</html>

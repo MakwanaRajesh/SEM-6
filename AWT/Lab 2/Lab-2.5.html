@@ -1,0 +1,74 @@
+<!-- wap to demonstrate change in properties of html element using java script  -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change HTML Element Properties</title>
+
+    <style>
+        #box {
+            width: 300px;
+            padding: 20px;
+            background-color: lightgray;
+            border: 2px solid black;
+            text-align: center;
+            font-size: 20px;
+            margin: 50px auto;
+        }
+
+        button {
+            margin-left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            font-size: 18px;
+        }
+
+        #abc {
+            width: 300px;
+            padding: 20px;
+            background-color: lightgray;
+            border: 2px solid black;
+            text-align: center;
+            font-size: 20px;
+            margin: 50px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- <div id="box">Original Text</div> -->
+
+    <div id="abc">TEXT CHANGE</div>
+
+    <button onclick="change()">Change HTML Properties</button>
+    <!-- <button onclick="changeProperties()">Change Properties</button> -->
+
+    <script>
+
+        function change() {
+
+            document.getElementById("abc").innerHTML = "Hello Guyyyess !!";
+            document.getElementById("abc").style.color = "lightgreen";
+            document.getElementById("abc").style.backgroundColor = "red";
+            document.getElementById("abc").style.backgroundColor = "red";
+
+
+        }
+        // function changeProperties() {
+        //     const box = document.getElementById("box");
+
+        //     box.innerHTML = "Text Changed!";
+        //     box.style.backgroundColor = "lightgreen";
+        //     box.style.color = "darkred";
+        //     box.style.fontSize = "28px";
+        //     box.style.border = "4px dashed blue";
+        // }
+    </script>
+
+</body>
+
+</html>

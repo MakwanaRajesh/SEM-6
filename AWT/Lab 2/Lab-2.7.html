@@ -1,0 +1,106 @@
+<!-- wap to perform crud operations on array using html and java script  -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array CRUD Operations</title>
+
+    <!-- <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            border: 2px solid black;
+            width: 300px;
+        }
+    </style> -->
+</head>
+<body>
+
+    <h2>Array CRUD Operations</h2>
+
+    <input type="text" id="value" placeholder="Enter value">
+    <button onclick="addItem()">Add</button>
+
+    <br>
+
+    <input type="number" id="index" placeholder="Index to Update/Delete">
+    <button onclick="updateItem()">Update</button>
+    <button onclick="deleteItem()">Delete</button>
+
+    <h3>Array Output:</h3>
+    <div id="output">null</div>
+
+    <script>
+        let arr = [];
+
+        // add
+        function addItem() {
+            let val = document.getElementById("value").value;
+
+            if( val === "") {
+                alert("please enter value!");
+                return ;
+            }
+            arr.push(val);
+            displayArray();
+            document.getElementById("value").value = "";
+        }
+
+        function displayArray() {
+            document.getElementById("output").innerHTML = "[ " + arr.join(", ") + " ]";
+        }
+
+        // update
+        function updateItem() {
+            let val = document.getElementById("value").value;
+            let idx = document.getElementById("index").value;
+
+            if (idx === "") {
+                alert("Enter an index to update!");
+                return;
+            }
+
+            idx = parseInt(idx);
+
+            if (idx < 0 || idx >= arr.length) {
+                alert("Invalid index!");
+                return;
+            }
+
+            arr[idx] = val;
+            displayArray();
+        }
+
+        // deletea
+        function deleteItem() {
+            let idx = document.getElementById("index").value;
+
+            if (idx === "") {
+                alert("Enter an index to delete!");
+                return;
+            }
+
+            idx = parseInt(idx);
+
+            if (idx < 0 || idx >= arr.length) {
+                alert("Invalid index!");
+                return;
+            }
+
+            arr.splice(idx, 1); 
+            displayArray();
+        }
+    </script>
+
+</body>
+</html>

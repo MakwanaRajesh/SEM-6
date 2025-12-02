@@ -1,0 +1,29 @@
+<!-- Demonstrate the spread operator.  -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Spread operator</h1>
+    <script>
+
+        function Spread(){
+            const arr = [1,2,3,4,5];
+
+            const arr1 = [6,7,8,9,10]
+
+            const arr2 = [...arr, ...arr1];
+
+            console.log("Original Array : " + arr);
+
+            console.log("Array Copy from Original Array : " + arr2);
+        }
+
+        Spread();
+    </script>
+</body>
+</html>

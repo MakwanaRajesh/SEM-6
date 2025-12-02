@@ -1,0 +1,45 @@
+<!-- Demonstrate the difference between let and var.  -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <h1>Call Back Function</h1>
+</head>
+
+<body>
+    <script>
+
+        function sum(a, b) {
+            return a+b;
+        }
+        function diff(a, b){
+            return a- b;
+        }
+        function test (str, CallBacks){
+            console.log(str);
+            console.log(CallBacks(10,5));
+        }
+
+        test('Ans :' , sum);
+        test("Ans :", diff);
+
+        
+        // function Hello(Name, CallBacks) {
+        //     console.log("Good Morning ! " + Name);
+        //     CallBacks();
+        // }
+
+        // function Hiii() {
+        //     console.log("Call Back Function is called..");
+        // }
+
+        // Hello("Rajesh", Hiii);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <h1>Factors of Given Number</h1>
+
+    Enter a Number to Find Factor: <input type="number" id="num">
+
+    <br><br>
+
+    <button onclick="factor()">Find Factor</button>
+
+    <p id="result"></p>
+
+</head>
+
+<body>
+    <script>
+
+        function factor() {
+            let num = parseInt(document.getElementById("num").value);
+            let result = document.getElementById("result");
+
+            result.innerHTML = `Factors of ${num} are : `;
+
+            for (let i = 1; i * i <= num; i++) {
+                if (num % i === 0) {
+                    result.innerHTML += i + " , ";
+                    if (i != num / i) {
+                        result.innerHTML += num / i + " , ";
+                    }
+                }
+            }
+        }
+        // var num = parseInt(prompt("Enter a Number"));
+
+        // for (let i = 1; i * i <= num; i++) {
+        //     if (num % i == 0) {
+        //         document.write(i + " , ");
+
+        //         if (i != num / i) {
+        //             document.write(num / i);
+        //         }
+        //     }
+        // }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,141 @@
+<!-- wap to prepare student Registration from and validate it using java script  -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+
+    <!-- <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        form {
+            width: 350px;
+            margin: auto;
+            border: 2px solid black;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 7px;
+            margin: 8px 0;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style> -->
+</head>
+
+<body>
+
+    <h2 >Student Registration Form</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <label>Full Name:</label>
+        <input type="text" id="name">
+        <div id="nameErr" class="error"></div>
+
+        <label>Email:</label>
+        <input type="text" id="email">
+        <div id="emailErr" class="error"></div>
+
+        <label>Mobile:</label>
+        <input type="text" id="mobile">
+        <div id="mobileErr" class="error"></div>
+
+        <label>Age:</label>
+        <input type="number" id="age">
+        <div id="ageErr" class="error"></div>
+
+        <label>Gender:</label>
+        <select id="gender">
+            <option value="">-- Select Gender --</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+        <div id="genderErr" class="error"></div>
+
+        <label>Course:</label>
+        <select id="course">
+            <option value="">-- Select Course --</option>
+            <option>BCA</option>
+            <option>BBA</option>
+            <option>BCOM</option>
+        </select>
+        <div id="courseErr" class="error"></div>
+
+        <button type="submit" >Register</button>
+
+    </form>
+
+    <script>
+
+        function validateForm() {
+
+            let valid = true;
+
+            // Clear previous errors
+            document.querySelectorAll(".error").forEach(err => err.innerHTML = "");
+
+            // Get values
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let mobile = document.getElementById("mobile").value.trim();
+            let age = document.getElementById("age").value;
+            let gender = document.getElementById("gender").value;
+            let course = document.getElementById("course").value;
+
+            // Name Validation
+            if (name === "") {
+                document.getElementById("nameErr").innerHTML = "Name is required!";
+                valid = false;
+            }
+
+            // Email Validation (simple regex)
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (!email.match(emailPattern)) {
+                document.getElementById("emailErr").innerHTML = "Enter a valid email!";
+                valid = false;
+            }
+
+            // Mobile Validation (10 digits)
+            if (mobile.length !== 10 || isNaN(mobile)) {
+                document.getElementById("mobileErr").innerHTML = "Enter a valid 10-digit mobile!";
+                valid = false;
+            }
+
+            // Age Validation
+            if (age < 18) {
+                document.getElementById("ageErr").innerHTML = "Age must be 18 or above!";
+                valid = false;
+            }
+
+            // Gender Validation
+            if (gender === "") {
+                document.getElementById("genderErr").innerHTML = "Select gender!";
+                valid = false;
+            }
+
+            // Course Validation
+            if (course === "") {
+                document.getElementById("courseErr").innerHTML = "Select course!";
+                valid = false;
+            }
+
+            return valid;  // If false, form will not submit
+        }
+
+    </script>
+
+</body>
+</html>

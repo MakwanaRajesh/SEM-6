@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Login Page</title>
+
+   <style>
+      body {
+         background-color: rgb(230, 230, 230);
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         height: 100vh;
+         margin: 0;
+         font-family: Arial;
+      }
+
+      form {
+         background: white;
+         padding: 30px;
+         border-radius: 15px;
+         box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+         width: 350px;
+      }
+
+      label {
+         font-size: 18px;
+         display: block;
+         margin-top: 10px;
+      }  
+
+      input {
+         width: 100%;
+         padding: 12px;
+         margin-top: 8px;
+         margin-bottom: 15px;
+         border: 2px solid black;
+         border-radius: 5px;
+      }
+
+      button {
+         width: 100%;
+         padding: 12px;
+         background-color: blue;
+         color: white;
+         border: none;
+         cursor: pointer;
+         border-radius: 5px;
+         font-size: 16px;
+      }
+
+      button:hover {
+         background-color: darkblue;
+      }
+   </style>
+</head>
+
+<body>
+
+   <form onsubmit="return checkLogin()">
+      <h2>Login Page</h2>
+      <label>UserName :</label>
+      <input type="text" id="username" placeholder="Enter username">
+
+      <label>Password :</label>
+      <input type="password" id="password" placeholder="Enter password">
+
+      <button type="submit">Login</button>
+   </form>
+
+   <script>
+
+      function checkLogin() {
+         let user = document.getElementById("username").value;
+         let pass = document.getElementById("password").value;
+
+         if(user == "" || pass == ""){
+            alert("Enter UserName or Password ");
+            return false;
+         }
+
+         if(user == "rajesh" && pass == "Rajesh@123") {
+            alert("Login Successful !")
+         }
+         else {
+            alert("Invalid UserName or Password");
+            return false;
+         }
+
+
+      }
+   </script>
+
+</body>
+
+</html>

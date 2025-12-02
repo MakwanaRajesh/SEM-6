@@ -1,0 +1,209 @@
+<!-- wap to create a scientific graphical calculator using html and java script -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Graphical Calculator</title>
+
+<style>
+    body {
+        font-family: Arial;
+        background: #eef2f3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .calculator {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0px 0px 12px rgba(0,0,0,0.2);
+        width: 330px;
+    }
+
+    #display {
+        width: 100%;
+        height: 60px;
+        font-size: 25px;
+        margin-bottom: 15px;
+        padding: 10px;
+        border: 2px solid #000;
+        border-radius: 8px;
+        text-align: right;
+    }
+
+    .btn {
+        width: 70px;
+        height: 50px;
+        margin: 5px;
+        font-size: 18px;
+        cursor: pointer;
+        border-radius: 8px;
+        border: none;
+    }
+
+    .row { text-align: center; }
+
+    canvas {
+        margin-top: 30px;
+        border: 2px solid black;
+        background: white;
+    }
+
+</style>
+</head>
+<body>
+
+<h2>Scientific Graphical Calculator</h2>
+
+<div class="calculator">
+    <input type="text" id="display" disabled>
+
+    <div class="row">
+        <button class="btn" onclick="appendVal('sin(')">sin</button>
+        <button class="btn" onclick="appendVal('cos(')">cos</button>
+        <button class="btn" onclick="appendVal('tan(')">tan</button>
+        <button class="btn" onclick="appendVal('^')">x^y</button>
+    </div>
+
+    <div class="row">
+        <button class="btn" onclick="appendVal('log(')">log</button>
+        <button class="btn" onclick="appendVal('ln(')">ln</button>
+        <button class="btn" onclick="appendVal('sqrt(')">√</button>
+        <button class="btn" onclick="appendVal('(')">(</button>
+    </div>
+
+    <div class="row">
+        <button class="btn" onclick="appendVal('7')">7</button>
+        <button class="btn" onclick="appendVal('8')">8</button>
+        <button class="btn" onclick="appendVal('9')">9</button>
+        <button class="btn" onclick="appendVal('/')">÷</button>
+    </div>
+
+    <div class="row">
+        <button class="btn" onclick="appendVal('4')">4</button>
+        <button class="btn" onclick="appendVal('5')">5</button>
+        <button class="btn" onclick="appendVal('6')">6</button>
+        <button class="btn" onclick="appendVal('*')">×</button>
+    </div>
+
+    <div class="row">
+        <button class="btn" onclick="appendVal('1')">1</button>
+        <button class="btn" onclick="appendVal('2')">2</button>
+        <button class="btn" onclick="appendVal('3')">3</button>
+        <button class="btn" onclick="appendVal('-')">−</button>
+    </div>
+
+    <div class="row">
+        <button class="btn" onclick="appendVal('0')">0</button>
+        <button class="btn" onclick="appendVal('.')">.</button>
+        <button class="btn" onclick="appendVal('+')">+</button>
+        <button class="btn" onclick="calculate()">=</button>
+    </div>
+
+    <div class="row">
+        <button class="btn" style="width:145px;background:#ff4444;color:white;" onclick="clearDisplay()">Clear</button>
+        <button class="btn" onclick="appendVal('pi')">π</button>
+        <button class="btn" onclick="appendVal('e')">e</button>
+    </div>
+
+    <div class="row">
+        <input type="text" id="graphInput" placeholder="Enter function: sin(x)">
+        <button class="btn" style="width:150px;background:green;color:white;" onclick="drawGraph()">Plot Graph</button>
+    </div>
+</div>
+
+<canvas id="graphCanvas" width="400" height="300"></canvas>
+
+<script>
+    const display = document.getElementById("display");
+
+    function appendVal(val) {
+        display.value += val;
+    }
+
+    function clearDisplay() {
+        display.value = "";
+    }
+
+    function calculate() {
+        try {
+            let expr = display.value;
+
+            // Fix ^ operator (x^y)
+            expr = expr.replace(/\^/g, "**");
+
+            // Replace scientific functions
+            expr = expr.replace(/sin/g, "Math.sin");
+            expr = expr.replace(/cos/g, "Math.cos");
+            expr = expr.replace(/tan/g, "Math.tan");
+            expr = expr.replace(/log/g, "Math.log10");
+            expr = expr.replace(/ln/g, "Math.log");
+            expr = expr.replace(/sqrt/g, "Math.sqrt");
+            expr = expr.replace(/pi/g, "Math.PI");
+            expr = expr.replace(/e/g, "Math.E");
+
+            display.value = eval(expr);
+        } catch (error) {
+            alert("Invalid Expression!");
+        }
+    }
+
+    // GRAPH DRAWING
+    function drawGraph() {
+        let func = document.getElementById("graphInput").value;
+
+        // Convert input to JS math expression
+        func = func.replace(/sin/g, "Math.sin");
+        func = func.replace(/cos/g, "Math.cos");
+        func = func.replace(/tan/g, "Math.tan");
+        func = func.replace(/log/g, "Math.log10");
+        func = func.replace(/ln/g, "Math.log");
+        func = func.replace(/sqrt/g, "Math.sqrt");
+        func = func.replace(/pi/g, "Math.PI");
+        func = func.replace(/e/g, "Math.E");
+        func = func.replace(/\^/g, "**");
+
+        const canvas = document.getElementById("graphCanvas");
+        const ctx = canvas.getContext("2d");
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        // Draw axis
+        ctx.beginPath();
+        ctx.moveTo(0, 150);
+        ctx.lineTo(400, 150);
+        ctx.moveTo(200, 0);
+        ctx.lineTo(200, 300);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.strokeStyle = "blue";
+
+        for (let x = -200; x < 200; x++) {
+            let realX = x / 20;
+            let y;
+
+            try {
+                y = eval(func.replace(/x/g, realX));
+            } catch {
+                alert("Invalid Function!");
+                return;
+            }
+
+            let canvasX = x + 200;
+            let canvasY = 150 - (y * 20);
+
+            if (x === -200) ctx.moveTo(canvasX, canvasY);
+            else ctx.lineTo(canvasX, canvasY);
+        }
+        ctx.stroke();
+    }
+</script>
+
+</body>
+</html>

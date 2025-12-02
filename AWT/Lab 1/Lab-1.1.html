@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<h1>Check Prime Number</h1>
+
+Enter a Number : <input type="number" id="Isprime">
+
+<br>
+<br>
+
+<button onclick="Isprime()">Check Prime</button>
+
+<p id="result"></p>
+
+<body>
+
+    <script>
+
+        function Isprime() {
+
+            let num = parseInt(document.getElementById("Isprime").value);
+            let result = document.getElementById("result");
+
+            if (isNaN(num)) {
+                document.write("Invalid Input");
+            }
+
+            if (num <= 1) {
+                result.innerHTML = num + " is NOT a prime number";
+                return;
+            }
+            let isPrime = true;
+
+            for (let i = 2; i <= Math.sqrt(num); i++) {
+                if (num % i === 0) {
+                    isPrime = false;
+                    break;
+                }
+            }
+
+            if (isPrime) {
+                result.innerHTML = num + " is a PRIME number";
+            } else {
+                result.innerHTML = num + " is NOT a prime number";
+            }
+
+        }
+
+
+
+
+
+        // let a = parseInt(prompt("Enter a Number Check a Number is Prime Or Not :"));
+
+        // function checkPrime(a) {
+        //     if (a <= 1) {
+        //         document.write(`${a} is Not Prime`);
+        //     }
+        //     for (let i = 2; i <= Math.sqrt(a); i++) {
+        //         if (a % i == 0)
+        //             return false;
+        //     }
+        //     return true;
+        // }
+
+        // if (isNaN(a)) {
+        //     document.write("Invalid Input");
+        // }
+        // else {
+        //     if (checkPrime) {
+        //         document.write(`${a} is Prime Number`);
+        //     }
+        //     else {
+        //         document.write(`${a} is Not Prime Number`);
+        //     }
+        // }
+
+    </script>
+
+</body>
+
+</html>

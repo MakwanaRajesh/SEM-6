@@ -1,0 +1,75 @@
+<!-- wap to recognize which mouse event is fired -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouse Event Detector</title>
+
+    <style>
+        #box {
+            width: 300px;
+            height: 200px;
+            border: 2px solid black;
+            background-color: lightgray;
+            text-align: center;
+            padding-top: 80px;
+            font-size: 20px;
+            user-select: none;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button onclick="identify(event)" ondblclick="identify(event)" onmousedown="identify(event)"
+        onkeydown="identify(event)" onkeypress="identify(event)">Click Here</button>
+
+    <div id="box">
+        Perform Mouse Events Here
+    </div>
+
+    <div id="output">Event: None</div>
+
+    <script>
+
+        function identify(event) {
+            alert(event.type);
+        }
+
+
+
+
+        const box = document.getElementById("box");
+        const output = document.getElementById("output");
+
+        function showEvent(eventName) {
+            output.innerHTML = "Event: " + eventName;
+        }
+
+        box.addEventListener("click", () => showEvent("Click"));
+        box.addEventListener("dblclick", () => showEvent("Double Click"));
+        box.addEventListener("mousedown", () => showEvent("Mouse Down"));
+        box.addEventListener("mouseup", () => showEvent("Mouse Up"));
+        box.addEventListener("mouseenter", () => showEvent("Mouse Enter"));
+        box.addEventListener("mouseleave", () => showEvent("Mouse Leave"));
+        box.addEventListener("mousemove", () => showEvent("Mouse Move"));
+        box.addEventListener("contextmenu", (e) => {
+            e.preventDefault();
+            showEvent("Right Click");
+        });
+    </script>
+
+</body>
+
+</html>
